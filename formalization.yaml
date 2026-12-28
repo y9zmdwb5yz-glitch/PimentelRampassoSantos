@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Improved regularity for the p-Poisson equation"
+  description: >-
+    A Lean 4 formalization of the results of the paper "Improved regularity for the p-Poisson equation"
+    (Nonlinearity 33 (2020), 3050-3061). The equation is div(|Du|^(p-2) Du) = f in the unit ball of R^d,
+    with p > 2 and f bounded. The main result states that, for every α in (0,1), if p is close enough
+    to 2, bounded weak solutions are of class C^{1,α} in the ball of radius 1/2, with an estimate. The
+    formalization confirms this result of the paper, given Lemma 1; the estimate is stated with the power of
+    the norm of f that agrees with the scaling of the equation. The propositions leading to it are also
+    formalized: sequential stability as p tends to 2, existence of
+    small correctors, and the gradient-dependent oscillation estimates. Sequential stability is proved
+    with nothing assumed. The other results are conditional on the interior C^{1,β} estimate for some
+    unknown β (Lemma 1 of the paper, cited there from DiBenedetto), uniform for p near 2, which is an
+    explicit hypothesis and is not proved here. No novelty is claimed. The Lean source was written by an
+    AI agent, as recorded under automation.
+  authors:
+    - "Edgard A. Pimentel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Edgard A. Pimentel"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35B65", "35J60", "35J70", "49N60", "49J45"]
+
+sources:
+  - title: "Improved regularity for the p-Poisson equation"
+    authors:
+      - "Edgard A. Pimentel"
+      - "Giane C. Rampasso"
+      - "Makson S. Santos"
+    type: "paper"
+    id: "https://doi.org/10.1088/1361-6544/ab7d21"
+    location: "Nonlinearity 33 (2020), 3050-3061"
+    relationship: formalizes
+    author_endorsement: endorsed
+    note: >-
+      Source of the seven compared statements; the differences are listed in fidelity.divergences. On
+      endorsement: E. A. Pimentel, one of the three authors of the paper, is the author of this
+      formalization. As reported by E. A. Pimentel on 2026-12-28, Giane C. Rampasso and Makson S. Santos
+      endorse the formalization, and agree with the two differences from the printed text (items 1 and 2 of fidelity.divergences) and
+      with the registration of this work. They did not take part in writing it.
+  - title: "C^{1+α} local regularity of weak solutions of degenerate elliptic equations"
+    authors:
+      - "Emmanuele DiBenedetto"
+    type: "paper"
+    location: "Nonlinear Anal. 7 (1983), 827-850"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Cited in the paper for Lemma 1. Not proved here. The hypothesis GradientEstimate is Lemma 1 for
+      solutions and source terms with L^∞ norms at most 1, with the exponent and the constant uniform for
+      p in an interval (2, p0), as the compactness arguments of the paper require. Compared with the text of
+      this article: Theorems 1 and 2 give the estimate for equations with homogeneous structure, and the
+      remark after Theorem 2 and the corollary extend them to source terms in L^q, q > p'N. The constants
+      depend on p, and uniformity as p tends to 2 is not stated.
+  - title: "Regularity for a more general class of quasilinear elliptic equations"
+    authors:
+      - "Peter Tolksdorf"
+    type: "paper"
+    location: "J. Differential Equations 51 (1984), 126-150"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Cited in the paper, with DiBenedetto's article, for the uniformity in Lemma 1. Not proved here.
+      Theorem 1 of this article covers the p-Laplacian with a bounded source term and gives
+      GradientEstimate for each fixed p. The constants depend on p, and uniformity as p tends to 2 is not
+      stated. A reading of the proof shows no constant that visibly degenerates as p tends to 2, but this
+      was not verified in detail.
+
+status:
+  scope: >-
+    Propositions 1 to 5 and Theorem 1 of the paper, the last one in a normalized form and in a general form.
+    Propositions 2 to 5 and Theorem 1 are conditional on Lemma 1, which appears as the hypothesis
+    GradientEstimate. The regularity results that Section 4.2 of the paper calls standard, and the
+    interior regularity of harmonic functions, are proved in the library. Not formalized: Lemma 1, and
+    Remark 1 on source terms in L^q.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (claude-opus-5-6)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent with a shell, Lean 4.37.1, Mathlib v4.37.1 and the Palomar template scripts, working
+        from the text of the published paper.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "personal computer (macOS)"
+      prompting_notes: >-
+        The author supplied the paper and asked for its formalization, following the proofs of the paper.
+  spend_usd: "not tracked"
+  notes: >-
+    The AI agent wrote the Lean statements, the Lean proofs, the documentation and this file.
+
+fidelity:
+  divergences: >-
+    The regularity result of the paper is confirmed: for every α in (0,1), solutions are of class C^{1,α} in
+    B_{1/2} when p is close to 2, given Lemma 1. Propositions 1 to 5 hold as stated in the paper, for
+    ‖u‖_∞ <= 1. Items (1) and (2) are the two differences from the printed text, and the authors of the
+    paper agree with them; the other items are matters of formulation.
+    (1) Scaling of f in Theorem 1. The paper has the bound C(‖u‖_∞ + ‖f‖_∞). The formal statement has
+    C(‖u‖_∞ + ‖f‖_∞^(1/(p-1))), which agrees with the scaling of the equation. For ‖u‖_∞ <= 1 and small f,
+    the argument of the paper gives ‖u‖_{C^{1,α}(B_{1/2})} <= C, and this is confirmed. The two forms differ
+    when this bound is rescaled to an estimate in terms of the norms of u and f. With a constant independent
+    of the solution, the printed bound then fails for solutions with small norms, for every p > 2; the
+    library proves this as PimentelRampassoSantos.linear_bound_fails. The same example applies to the
+    estimate printed in Lemma 1. The hypothesis GradientEstimate is stated for ‖u‖_∞ <= 1 and ‖f‖_∞ <= 1.
+    (2) A constant in the induction of Proposition 4. The paper bounds
+    |Du(0)|ρ^(k+1+α) + |Du(0)|ρ^(k+1) by |Du(0)|ρ^(k+1), see (6) and (9). The induction is carried out here
+    with 2|Du(0)|ρ^n in place of |Du(0)|ρ^n, using ρ^α <= 1/2. The statement of Proposition 4 is as in the
+    paper.
+    (3) In the non-critical regime the paper refers to standard elliptic regularity. Here the excess decay
+    of the gradient in L^2 is proved, by comparison with harmonic functions, and Theorem 1 is concluded
+    from the decay of the gradient instead of the decay of u minus its first-order expansion.
+    (4) In Propositions 2 to 5 a bounded solution is one with ‖u‖_∞ <= 1, since ε and the constants depend
+    on the bound. These statements are about solutions of class C^1, because they evaluate u and Du at
+    points. Theorem 1 is about weak solutions in W^{1,p} and provides the C^1 representative.
+    (5) GradientEstimate has the same β and C for all p near 2. Lemma 1 as printed allows C to depend on
+    p; the proof of Proposition 1 in the paper states the uniformity, citing DiBenedetto and Tolksdorf.
+    Those articles do not state it explicitly, see the notes in sources.
+    (6) Proposition 1 assumes only that the gradients converge locally uniformly, and that the exponents
+    and the source terms converge, with no rate. It takes p_n > 2, as in assumption A1 of the paper.
+    (7) The radii are 0 < r <= 1 in Propositions 4 and 5, where the paper has r much smaller than 1, and
+    Proposition 5 allows |Du(0)| = r^α. In Proposition 3, ρ <= 1/4.
+    (8) Theorem 1 is stated for bounded solutions. The paper writes u in W^{1,p}(B_1), with ‖u‖_∞ in the
+    estimate. The local boundedness of weak solutions is classical and is not formalized.
+    Apart from item (3), the proofs follow those of the paper.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Edgard A. Pimentel (author of the formalization and one of the authors of the paper)"
+    - "Claude Opus 5.6 (AI agent; includes a separate instance that did not write the formalization)"
+  notes: >-
+    The proofs are checked by Lean. Human review: on 2026-12-28 E. A. Pimentel reported having read all of
+    Challenge.lean and being satisfied with it. E. A. Pimentel had accepted the corrected form of Theorem 1
+    (item 1 of fidelity.divergences) before, and reported that G. C. Rampasso and M. S. Santos endorse the
+    formalization and agree with the corrections and with the registration. AI review: the agent that wrote
+    the formalization compared the statements with the paper, and GradientEstimate with the articles of
+    DiBenedetto and Tolksdorf. A separate AI agent, instructed to form its own view first, compared every
+    definition and statement in Challenge.lean with the paper. It found no error in them, and its corrections
+    to this documentation were adopted. No person outside the authors of the paper has reviewed the
+    formalization.
+
+alignment:
+  namespace: "PimentelRampassoSantos"
+  statements:
+    - source: "Proposition 1"
+      lean: "PimentelRampassoSantos.proposition_1_stability"
+      module: "Solution"
+      status: "proved"
+      note: "Only the convergence of the gradients is assumed."
+    - source: "Proposition 2"
+      lean: "PimentelRampassoSantos.proposition_2_small_correctors"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate"
+      note: "GradientEstimate is Lemma 1 of the paper, normalized and uniform for p near 2."
+    - source: "Proposition 3"
+      lean: "PimentelRampassoSantos.proposition_3_oscillation"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate"
+      note: "ρ depends only on d and α."
+    - source: "Proposition 4"
+      lean: "PimentelRampassoSantos.proposition_4_gradient_dependent"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate"
+      note: "As in the paper. The induction in the proof carries an additional constant 2."
+    - source: "Proposition 5"
+      lean: "PimentelRampassoSantos.proposition_5_critical"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate"
+      note: "C depends only on d and α."
+    - source: "Theorem 1, for normalized solutions"
+      lean: "PimentelRampassoSantos.theorem_1_normalized"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate"
+      note: "For ‖u‖ <= 1 and (p - 2) + ‖f‖ small."
+    - source: "Theorem 1"
+      lean: "PimentelRampassoSantos.theorem_1"
+      module: "Solution"
+      status: "proved, conditional on GradientEstimate, with the scaling of f adjusted"
+      note: "The regularity is as in the paper. ‖f‖ is replaced by ‖f‖^(1/(p-1))."
+
+acknowledgements: >-
+  Built on Mathlib. The files on harmonic functions, averages and compactness are adapted from the
+  formalization of the paper of E. A. Pimentel and J. M. Urbano, "Existence and improved regularity for a
+  nonlinear system with collapsing ellipticity" (project PimentelUrbano, Apache-2.0). The scripts
+  directory comes from PalomarTemplate (Apache-2.0).

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PimentelRampassoSantos.proposition_1_stability",
+    "PimentelRampassoSantos.proposition_2_small_correctors",
+    "PimentelRampassoSantos.proposition_3_oscillation",
+    "PimentelRampassoSantos.proposition_4_gradient_dependent",
+    "PimentelRampassoSantos.proposition_5_critical",
+    "PimentelRampassoSantos.theorem_1_normalized",
+    "PimentelRampassoSantos.theorem_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
